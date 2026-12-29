@@ -30,7 +30,7 @@ module Petrovich
     end
 
     def find_all_gender_rules(name, as)
-      name.split('-').map { |part| find_gender_rule(part, as) }
+      name.split(Petrovich::WORD_SEPARATOR).map { |part| find_gender_rule(part, as) }
     end
 
     def clear!

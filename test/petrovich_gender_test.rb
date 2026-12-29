@@ -112,4 +112,10 @@ describe Petrovich::Gender do
     assert_equal :androgynous, Petrovich(lastname: 'Иванов-Осипчук').gender
     assert_equal :male, Petrovich(lastname: 'Осипчук-Иванов').gender
   end
+
+  it 'detects gender for every part of a name written with a space' do
+    assert_equal :male, Petrovich(firstname: 'Александр Илья').gender
+    assert_equal :female, Petrovich(firstname: 'Анна Любовь').gender
+    assert_equal :androgynous, Petrovich(lastname: 'Ван Грин').gender
+  end
 end
